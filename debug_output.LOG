@@ -1,0 +1,41 @@
+(EngineCore pid=2530) INFO 12-09 19:35:36 [ompmultiprocessing.py:185] OpenMP thread binding info: 
+(EngineCore pid=2530) INFO 12-09 19:35:36 [ompmultiprocessing.py:185] 	VLLM_CPU_OMP_THREADS_BIND='auto', auto_setup=True, skip_setup=False
+(EngineCore pid=2530) INFO 12-09 19:35:36 [ompmultiprocessing.py:185] 	local_world_size=1, reserve_cpu_num=1
+(EngineCore pid=2530) INFO 12-09 19:35:36 [ompmultiprocessing.py:185] 	local_rank=0, core ids=[128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190]
+(EngineCore pid=2530) INFO 12-09 19:35:36 [ompmultiprocessing.py:185] 	reserved_cpus=[191]
+(VllmWorker-0 pid=2794) WARNING 12-09 19:35:42 [indexer_topk.py:35] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+[W1209 19:35:42.520714110 utils.cpp:68] Warning: NUMA binding: Using MEMBIND policy for memory allocation on the NUMA nodes (0). Memory allocations will be strictly bound to these NUMA nodes. (function init_cpu_memory_env)
+(Worker pid=2794) INFO 12-09 19:35:42 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_8faec6b55d1348ddb463d1feb6c54cbc backend=gloo
+(Worker pid=2794) INFO 12-09 19:35:42 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2794) INFO 12-09 19:35:42 [cpu_worker.py:162] Using V2 Model Runner
+(Worker pid=2794) INFO 12-09 19:35:42 [model_runner.py:375] Loading model from scratch...
+(Worker pid=2794) INFO 12-09 19:35:42 [weight_utils.py:1063] Filesystem type for checkpoints: EXT4. Checkpoint size: 14.96 GiB. Available RAM: 1998.61 GiB.
+(Worker pid=2794) INFO 12-09 19:35:42 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:00<00:00,  8.61
+(Worker pid=2794) INFO 12-09 19:35:43 [default_loader.py:484] Loading weights took 0.48 seconds
+(Worker pid=2794) INFO 12-09 19:35:44 [model_runner.py:407] Model loading took 17.77 GiB memory and 2.071493 seconds
+(Worker pid=2794) WARNING 12-09 19:35:44 [torch_utils.py:274] OMP_NUM_THREADS=63 is set; leaving Torch threads at 63 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=2530) INFO 12-09 19:35:44 [torch_utils.py:286] Reducing Torch threads from 128 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=2530) INFO 12-09 19:35:44 [utils.py:343] Using LBHNC KV cache layout.
+(Worker pid=2794) INFO 12-09 19:35:44 [model_runner.py:13] Warming up model for the compilation...
+(Worker pid=2794) WARNING 12-09 19:35:46 [decorators.py:322] Compiling model again due to a load failure from /root/.cache/vllm/torch_compile_cache/torch_aot_compile/7ede3e4feb85c6128c6bc684863dc0713a21b2be821d79cd380e86128366840d/rank_0_0/model, reason: 'function' object has no attribute 'finalize_loading'
+(Worker pid=2794) INFO 12-09 19:36:15 [decorators.py:717] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/7ede3e4feb85c6128c6bc684863dc0713a21b2be821d79cd380e86128366840d/rank_0_0/model
+(Worker pid=2794) INFO 12-09 19:36:17 [monitor.py:81] Initial profiling/warmup run took 1.53 s
+(Worker pid=2794) INFO 12-09 19:36:18 [model_runner.py:16] Warming up done.
+(Worker pid=2794) INFO 12-09 19:36:18 [cpu_worker.py:260] Explicitly set (40.0/1007.04) GiB for KV cache on node 0.
+(EngineCore pid=2530) INFO 12-09 19:36:18 [kv_cache_utils.py:2464] CPU KV cache size: 327,680 tokens, Maximum concurrency for 4,096 tokens per request: 80.00x
+(EngineCore pid=2530) INFO 12-09 19:36:18 [core.py:380] init engine (profile, create kv cache, warmup model) took 33.93 s
+(EngineCore pid=2530) WARNING 12-09 19:36:19 [vllm.py:1750] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=2530) INFO 12-09 19:36:19 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(MainProcess pid=2266) INFO 12-09 19:36:20 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=2266) INFO 12-09 19:36:20 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=2530) INFO 12-09 19:36:20 [core.py:1409] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=2530) INFO 12-09 19:36:20 [core.py:1558] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=2530) INFO 12-09 19:36:20 [core.py:1589] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2530) INFO 12-09 19:36:20 [core.py:1422] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=2530) INFO 12-09 19:36:20 [multiproc_executor.py:474] [shutdown] Executor: waiting for worker exit count=1
+(Worker pid=2794) INFO 12-09 19:36:20 [multiproc_executor.py:838] Parent process exited, terminating worker queues
+(EngineCore pid=2530) INFO 12-09 19:36:22 [multiproc_executor.py:481] [shutdown] Executor: all workers exited gracefully
+
