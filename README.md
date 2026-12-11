@@ -8,7 +8,7 @@ sut# podman run --rm -it --entrypoint /bin/bash --ipc=host --security-opt seccom
     sut# podman ps  
 4) Copy python test-script to running container in Console Window #2  
    sut# podman cp ./container_cold_warm.py <name>:/tmp/test.py
-5) Execute testrun in Terminal #1  
+5) Execute testrun in Console Window #1  
    container# python3 /tmp/test.py  
 6) Sample output  
    MODEL: RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a8  
